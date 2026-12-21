@@ -1,0 +1,17 @@
+export const HOUR = 36e5, DAY = 864e5;
+export const pad = n => String(n).padStart(2, '0');
+export const ymd = d => { d = new Date(d); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+export const today = () => ymd(Date.now());
+export const addDays = (s, n) => { const [y, m, d] = s.split('-').map(Number); return ymd(new Date(y, m - 1, d + n)); };
+export const dayDiff = (a, b) => { const f = s => { const [y, m, d] = s.split('-').map(Number); return Date.UTC(y, m - 1, d); }; return Math.round((f(a) - f(b)) / DAY); };
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+export const fd = s => { if (!s) return '–'; const [y, m, d] = s.split('-'); return `${d} ${MON[m - 1]} ${y}`; };
+export const fdShort = s => { if (!s) return '–'; const [, m, d] = s.split('-'); return `${d} ${MON[m - 1]}`; };
+export const ft = t => { if (!t) return '–'; const d = new Date(t); return `${pad(d.getDate())} ${MON[d.getMonth()]}, ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+export const ftFull = t => { if (!t) return ''; const d = new Date(t); return `${pad(d.getDate())} ${MON[d.getMonth()]} ${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+export const localInput = t => { const d = new Date(t); return `${ymd(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+export const plural = (n, w, p) => `${n} ${n === 1 ? w : p || w + 's'}`;
+export const natural = (a, b) => String(a).localeCompare(String(b), undefined, { numeric: true, sensitivity: 'base' });
+export const by = f => (a, b) => natural(f(a), f(b));
+export const dur = ms => { const h = Math.max(0, ms) / HOUR; return h < 1 ? `${Math.round(h * 60)} min` : h < 48 ? `${Math.floor(h)} h` : `${Math.floor(h / 24)} days`; };

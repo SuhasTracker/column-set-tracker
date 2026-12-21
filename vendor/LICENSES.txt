@@ -1,0 +1,5 @@
+Bundled open-source libraries, all under the MIT License:
+- fflate (c) Arjun Barrett - reads and writes the zip container of .xlsx files
+- jsPDF (c) James Hall and contributors - creates PDF files
+- jsPDF-AutoTable (c) Simon Bengtsson - tables in PDF files
+License text: https://opensource.org/license/mit
